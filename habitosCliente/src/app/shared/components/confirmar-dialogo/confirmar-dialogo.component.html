@@ -1,0 +1,25 @@
+<div class="confirm-container">
+
+  <div class="icon-wrapper">
+    <mat-icon>priority_high</mat-icon>
+    </div>
+
+  <h2 mat-dialog-title class="confirm-title">
+    {{ data.titulo }}
+  </h2>
+
+  <mat-dialog-content class="confirm-content">
+    <p>{{ data.mensaje }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="center" class="actions-container">
+    <button mat-button (click)="cerrar(false)" class="cancel-btn">
+      Cancelar
+    </button>
+
+    <button mat-flat-button color="warn" (click)="cerrar(true)" class="confirm-btn">
+      Eliminar
+    </button>
+  </mat-dialog-actions>
+
+</div>

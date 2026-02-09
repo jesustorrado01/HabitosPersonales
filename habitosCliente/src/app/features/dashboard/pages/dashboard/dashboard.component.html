@@ -1,0 +1,85 @@
+<div class="dashboard-container">
+
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="date-badge">
+        <mat-icon>calendar_today</mat-icon>
+        <span>{{ fechaHoy | date:'fullDate' | titlecase }}</span>
+      </div>
+      <h1>Hola, ¡Es hora de cumplir tus metas! 👋</h1>
+      <p>Revisa tus hábitos pendientes y mantén la racha encendida.</p>
+    </div>
+  </header>
+
+  <div class="loading-overlay" *ngIf="cargando">
+    <div class="spinner-box">
+      <mat-spinner diameter="60" mode="indeterminate"></mat-spinner>
+      <p>Cargando tu rutina...</p>
+    </div>
+  </div>
+
+  <div class="cards-grid" *ngIf="!cargando">
+
+    <div *ngIf="listaHabitos.length === 0" class="empty-state">
+      <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" alt="No habits" class="empty-img">
+      <h3>Tu lienzo está en blanco</h3>
+      <p>El primer paso para cambiar tu vida comienza creando un hábito.</p>
+      <button mat-flat-button color="primary" routerLink="/habitos">Crear mi primer hábito</button>
+    </div>
+
+    <div *ngFor="let habito of listaHabitos"
+         class="habit-card"
+         [class.card-completed]="habito.diasSinPracticar === 0 && !habito.estaAbandonado"
+         [class.card-abandonado]="habito.estaAbandonado"
+         [class.card-streak]="habito.rachaActual && habito.rachaActual > 0">
+
+      <div class="card-bg-decoration"></div>
+
+      <div class="card-header">
+        <span class="freq-chip">{{ habito.nombreFrecuencia }}</span>
+
+        <div class="streak-chip" *ngIf="habito.rachaActual && habito.rachaActual > 0">
+          <span class="fire-icon">🔥</span>
+          <span class="count">{{ habito.rachaActual }} días</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h2 class="habit-title">{{ habito.nombre }}</h2>
+        <p class="habit-desc">{{ habito.descripcion || 'Sin descripción adicional' }}</p>
+
+        <div class="meta-info">
+          <div class="meta-item">
+            <mat-icon>flag</mat-icon>
+            <span>Meta: {{ habito.objetivoNumerico }} / día</span>
+          </div>
+        </div>
+
+        <div class="success-box" *ngIf="habito.diasSinPracticar === 0 && !habito.estaAbandonado">
+          <mat-icon>verified</mat-icon>
+          <span>¡Estás al día! Excelente trabajo.</span>
+        </div>
+
+        <div class="alert-box" *ngIf="habito.diasSinPracticar > 2 && !habito.estaAbandonado">
+          <mat-icon>warning_amber</mat-icon>
+          <span>Hace {{ habito.diasSinPracticar }} días no practicas</span>
+        </div>
+
+        <div class="abandonado-box" *ngIf="habito.estaAbandonado">
+          <mat-icon>broken_image</mat-icon>
+          <span>Hábito Abandonado</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="action-btn" (click)="irAlSeguimiento(habito.idHabito)"
+                [class.btn-success]="habito.diasSinPracticar === 0">
+          <span *ngIf="habito.diasSinPracticar === 0">VER DETALLES</span>
+          <span *ngIf="habito.diasSinPracticar !== 0">REGISTRAR PROGRESO</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

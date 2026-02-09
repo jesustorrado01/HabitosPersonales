@@ -1,0 +1,161 @@
+$primary-color: #3f51b5;
+$accent-color: #ff4081;
+$card-bg: #ffffff;
+$text-muted: #7a7a7a;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 400px;
+  perspective: 1000px;
+}
+
+.register-card {
+  padding: 2rem 1.5rem !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0,0,0,0.05) !important;
+  background: $card-bg;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  .register-header-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+
+    mat-icon {
+      font-size: 48px;
+      height: 48px;
+      width: 48px;
+      color: $primary-color;
+      background: rgba($primary-color, 0.1);
+      padding: 16px;
+      box-sizing: content-box;
+      border-radius: 50%;
+    }
+  }
+
+  .center-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+
+    ::ng-deep .mat-card-header-text {
+      margin: 0;
+    }
+
+    mat-card-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    mat-card-subtitle {
+      color: $text-muted;
+      font-size: 0.95rem;
+    }
+  }
+
+  mat-card-content {
+    margin-bottom: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 0.5rem;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    margin-bottom: 0.5em;
+  }
+}
+
+.actions {
+  margin-top: 1rem;
+
+  .register-button {
+    width: 100%;
+    padding: 1.6rem 0;
+    border-radius: 12px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px 0 rgba($primary-color, 0.39);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:not([disabled]):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($primary-color, 0.23);
+    }
+
+    &:disabled {
+      box-shadow: none;
+    }
+
+    ::ng-deep .mat-mdc-button-touch-target {
+      height: 100%;
+    }
+  }
+}
+
+.register-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: $text-muted;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0 0 4px 0;
+  }
+
+  .login-link {
+    color: $primary-color;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      text-decoration: underline;
+      color: darken($primary-color, 10%);
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 1.5rem !important;
+    border-radius: 16px !important;
+  }
+}

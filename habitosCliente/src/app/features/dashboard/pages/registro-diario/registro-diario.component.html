@@ -1,0 +1,85 @@
+<div class="registro-container">
+  <mat-card class="registro-card">
+
+    <div class="card-header-bg">
+      <div class="icon-floating">
+        <mat-icon>edit_calendar</mat-icon>
+      </div>
+    </div>
+
+    <mat-card-header class="center-header">
+      <mat-card-title>Registro Diario</mat-card-title>
+      <mat-card-subtitle>¿Cómo te fue con tu hábito hoy?</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="formRegistro" (ngSubmit)="guardarProgreso()">
+
+        <div class="section-box toggle-section">
+          <div class="toggle-text">
+            <span class="main-text">¿Completaste el hábito?</span>
+            <span class="sub-text">Marca si lograste tu objetivo</span>
+          </div>
+          <mat-slide-toggle formControlName="cumplido" color="primary"></mat-slide-toggle>
+        </div>
+
+        <div class="section-box mood-section">
+          <label class="section-label">¿Cómo te sientes hoy?</label>
+
+          <mat-radio-group formControlName="animo" class="mood-selector">
+
+            <mat-radio-button [value]="1" class="mood-option sad">
+              <mat-icon class="face-icon">sentiment_very_dissatisfied</mat-icon>
+              <span class="label-text">Mal</span>
+            </mat-radio-button>
+
+            <mat-radio-button [value]="2" class="mood-option bad">
+              <mat-icon class="face-icon">sentiment_dissatisfied</mat-icon>
+              <span class="label-text">Bajo</span>
+            </mat-radio-button>
+
+            <mat-radio-button [value]="3" class="mood-option neutral">
+              <mat-icon class="face-icon">sentiment_neutral</mat-icon>
+              <span class="label-text">Normal</span>
+            </mat-radio-button>
+
+            <mat-radio-button [value]="4" class="mood-option good">
+              <mat-icon class="face-icon">sentiment_satisfied</mat-icon>
+              <span class="label-text">Bien</span>
+            </mat-radio-button>
+
+            <mat-radio-button [value]="5" class="mood-option happy">
+              <mat-icon class="face-icon">sentiment_very_satisfied</mat-icon>
+              <span class="label-text">Genial</span>
+            </mat-radio-button>
+
+          </mat-radio-group>
+
+          <mat-error *ngIf="formRegistro.get('animo')?.touched && formRegistro.get('animo')?.hasError('required')" class="error-msg">
+            Selecciona tu estado de ánimo
+          </mat-error>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width note-field">
+          <mat-label>Nota del día (Opcional)</mat-label>
+          <textarea matInput formControlName="nota" rows="3" placeholder="Escribe aquí..."></textarea>
+          <mat-icon matSuffix>edit_note</mat-icon>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-button type="button" (click)="cancelar()" class="cancel-btn">
+            Cancelar
+          </button>
+
+          <button mat-flat-button color="primary" type="submit"
+                  class="save-btn"
+                  [disabled]="formRegistro.invalid || cargando">
+            <span *ngIf="!cargando">GUARDAR</span>
+            <mat-spinner *ngIf="cargando" diameter="20" color="accent"></mat-spinner>
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

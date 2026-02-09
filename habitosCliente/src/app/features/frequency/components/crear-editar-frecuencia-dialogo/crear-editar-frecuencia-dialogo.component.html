@@ -1,0 +1,51 @@
+<div class="dialog-header">
+  <div class="header-title">
+    <div class="icon-box">
+      <mat-icon>{{ data?.idFrecuencia ? 'edit' : 'add_circle_outline' }}</mat-icon>
+    </div>
+    <h2>{{ data?.idFrecuencia ? 'Editar Frecuencia' : 'Nueva Frecuencia' }}</h2>
+  </div>
+  <button mat-icon-button (click)="dialogRef.close()" [disabled]="cargando">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="custom-content">
+  <form [formGroup]="frecuenciaForm" class="frecuencia-form">
+
+    <input type="hidden" formControlName="idFrecuencia">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre de la frecuencia</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Quincenal" maxlength="50" #nombreInput>
+      <mat-icon matSuffix class="input-icon">label</mat-icon>
+      <mat-hint align="end">{{nombreInput.value.length}} / 50</mat-hint>
+      <mat-error *ngIf="frecuenciaForm.get('nombre')?.hasError('required')">
+        El nombre es obligatorio
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width textarea-field">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="descripcion"
+                placeholder="Describe cuándo se debe aplicar..."
+                rows="4"
+                maxlength="255"
+                #descInput></textarea>
+      <mat-hint align="end">{{descInput.value.length}} / 255</mat-hint>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="custom-actions">
+  <button mat-button (click)="dialogRef.close()" [disabled]="cargando" class="cancel-btn">
+    Cancelar
+  </button>
+
+  <button mat-flat-button color="primary" (click)="guardarDatos()"
+          [disabled]="frecuenciaForm.invalid || cargando" class="save-btn">
+    <span *ngIf="!cargando">{{ data?.idFrecuencia ? 'ACTUALIZAR' : 'CREAR' }}</span>
+    <mat-spinner *ngIf="cargando" diameter="20" color="accent"></mat-spinner>
+  </button>
+</mat-dialog-actions>

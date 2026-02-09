@@ -1,0 +1,90 @@
+<div class="reportes-container">
+
+  <div class="header-section">
+    <div class="header-content">
+      <h1>Mis Métricas</h1>
+      <p>Un vistazo a tu consistencia y bienestar diario</p>
+    </div>
+    <div class="decoration-circle"></div>
+  </div>
+
+  <div class="loading-overlay" *ngIf="cargando">
+    <mat-spinner diameter="50" color="primary"></mat-spinner>
+    <p>Analizando datos...</p>
+  </div>
+
+  <div class="reports-grid" *ngIf="!cargando">
+
+    <div *ngIf="listaReporte.length === 0" class="empty-state">
+      <mat-icon>analytics</mat-icon>
+      <h3>Sin datos aún</h3>
+      <p>Completa tus hábitos para ver tu progreso aquí.</p>
+    </div>
+
+    <div class="report-card" *ngFor="let reporte of listaReporte">
+
+      <div class="card-top">
+        <div class="date-badge">
+          <mat-icon>calendar_today</mat-icon>
+          <span>{{ reporte.etiqueta }}</span>
+        </div>
+
+        <div class="mood-indicator" [ngSwitch]="reporte.porcentajeAnimo">
+
+          <div *ngSwitchCase="1" class="mood-badge sad">
+            <mat-icon>sentiment_very_dissatisfied</mat-icon>
+            <span>Difícil</span>
+          </div>
+
+          <div *ngSwitchCase="2" class="mood-badge bad">
+            <mat-icon>sentiment_dissatisfied</mat-icon>
+            <span>Bajo</span>
+          </div>
+
+          <div *ngSwitchCase="3" class="mood-badge neutral">
+            <mat-icon>sentiment_neutral</mat-icon>
+            <span>Normal</span>
+          </div>
+
+          <div *ngSwitchCase="4" class="mood-badge good">
+            <mat-icon>sentiment_satisfied</mat-icon>
+            <span>Bueno</span>
+          </div>
+
+          <div *ngSwitchDefault class="mood-badge happy"> <mat-icon>sentiment_very_satisfied</mat-icon>
+            <span>Genial</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-stats">
+        <div class="stat-number">
+          <span class="value">{{ reporte.totalCumplido }}</span>
+          <span class="label">Hábitos</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat-circle">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-labels">
+          <span>Cumplimiento</span>
+          <span class="percentage">{{ reporte.porcentajeCumplimiento }}%</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"
+               [style.width.%]="reporte.porcentajeCumplimiento"
+               [class.low]="reporte.porcentajeCumplimiento < 50"
+               [class.mid]="reporte.porcentajeCumplimiento >= 50 && reporte.porcentajeCumplimiento < 80"
+               [class.high]="reporte.porcentajeCumplimiento >= 80">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/launchSettings.json
+
+**/node_modules/
+**/.angular/
+**/dist/
+
+**/appsettings.Development.json
+*.user
+*.suo
