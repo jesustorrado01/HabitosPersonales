@@ -95,3 +95,33 @@ ng serve
 **Jesús Berrio**
 
 Desarrollador Junior Fullstack .NET + Angular.
+
+## 📸 Capturas de Pantalla
+
+### Inicio de Sesión (Login)
+Aquí el usuario podra iniciar sesión. 
+![Vista del Login](./assets/login.PNG)
+
+### Registro de Usuario (Registro)
+Aquí el usuario podra registrar una cuenta nueva. 
+![Vista del Registro Usuario](./assets/registro.PNG)
+
+### Panel Principal (Dashboard)
+Aquí el usuario puede ver sus rachas y el resumen semanal.
+![Vista del Dashboard](./assets/dashboard.PNG)
+
+### Registro Diario (Registro Diario)
+Interfaz limpia para marcar el cumplimiento diario.
+![Registro Diario](./assets/registro-diario.PNG)
+
+### Tabla de Habitos (Tabla Habitos)
+Interfaz para crear, editar o eliminar habitos creados.
+![Tabla Habitos](./assets/tabla-habitos.PNG)
+
+### Tabla Frecuencias (Tabla Frecuencias)
+Interfaz para crear, editar o eliminar frecuencias creadas.
+![Tabla Frecuencias](./assets/tabla-frecuencias.PNG)
+
+### Panel Principal (Reportes)
+Interfaz para los reportes del usuario.
+![Vista de Reportes](./assets/reportes.PNG)
